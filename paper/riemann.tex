@@ -1,0 +1,561 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Global uniqueness of Riemann's S-type fluid ellipsoids},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Hess}{Hess}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dmu}{\dd\mu}
+\newcommand{\KA}{K_A}
+\newcommand{\KB}{K_B}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\raggedbottom
+\title[Global uniqueness of Riemann's S-type ellipsoids]{Global uniqueness of Riemann's\\ S-type fluid ellipsoids}
+\author{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{December 2026}
+\keywords{Riemann ellipsoids, symmetric elliptic integral, logarithmic concavity, constrained energy}
+\begin{document}
+\begin{abstract}
+In 1861 Riemann asserted that prescribed invariants $\tau^2>0$ and
+$(\tau')^2\geq 0$ determine a unique stationary shape in each ordered
+chamber of the aligned ellipsoid problem. We prove his assertion and
+strict positivity of the two-variable shape Hessian. The key is to follow
+the sum and product of two arguments through Carlson duplication.
+This proves logarithmic concavity of the gravitational integral in coordinates
+adapted to the kinetic energy. A comparison at a fixed negative energy
+level then makes every critical point a strict global minimum. We also
+prove the count by analytic continuation. A fourth root of the ray
+parameter gives a single holomorphic lift through the sphere and along
+the whole positive ray.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}\label{sec:statement}
+
+In the aligned case of the Dirichlet problem, the rotation and the
+internal vorticity are parallel to a principal axis, denoted by $c$.
+Write $A=\tau^2$ and $B=(\tau')^2$ for Riemann's two squared constants
+of motion in units with $abc=1$ and $\varepsilon\pi=1$. For physical
+volume parameter $abc=\varrho^3$, measure lengths in units of $\varrho$
+and divide both squared invariants by $\varepsilon\pi\varrho^4$ to
+obtain $A,B$. Indeed the gravitational term in Article~9 of
+\cite{Riemann} is $-2\varepsilon\pi\varrho^3$ times the integral
+in physical lengths. That integral scales as $\varrho^{-1}$, while
+the inverse squared axis combinations scale as $\varrho^{-2}$.
+In the chamber $U=\{(a,b)\in\R^2:0<a<b\}$ set
+\[
+ c=(ab)^{-1},\qquad d=b-a,\qquad s=a+b,\qquad p=ab.
+\]
+The gravitational integral $I$, the kinetic term $K$ and the reduced
+energy $G$ are
+\begin{equation}\label{eq:energy}
+ \begin{split}
+ I&=\int_0^\infty\dmu(t),\qquad
+ \dmu(t)=\frac{\dd t}{\sqrt{(t+a^2)(t+b^2)(t+c^2)}},\\
+ K&=\frac{A}{d^2}+\frac{B}{s^2}=\KA+\KB,\qquad G=K-2I .
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every $A>0$ and $B\geq0$, $G$ has exactly one critical point in
+$U$. It is a strict global minimum of negative value. The Hessian of
+$G$ in $(a,b)$, with $c=1/(ab)$ throughout, is positive definite there.
+\end{theorem}
+
+Riemann states the count in Article~9 of \cite{Riemann} and suggests
+considering complex values of the axes. The modern question
+\cite[Question~10]{Questions} also asks for the sign of the shape
+Hessian. Fass\`o and Lewis \cite[\S4.C]{FL} discuss the omitted
+argument and the numerical test for the shape block. In their
+terminology \cite[\S1]{FL}, $a<c<b$ is type $S_2$ and $c<a<b$
+is type $S_3$. The theorem covers both and also $c=a$.
+It concerns only the two shape variables. Exchanging $a$ and $b$
+gives the other chamber.
+The assumption $A>0$ excludes the Maclaurin boundary problem.
+
+\section{The energy level of a stationary shape}\label{sec:sign}
+
+Every function in \eqn{eq:energy} is smooth on $U$. On compact sets
+of positive axes, the integrand and each fixed-order axis derivative are
+bounded by a constant times $(1+t)^{-3/2}$. This follows by differentiating
+the factors separately.
+
+\begin{lemma}\label{lem:exist}
+A negative minimum is attained in $U$. At every critical point,
+\begin{equation}\label{eq:virial}
+ K= I-3J,\qquad J=\int_0^\infty \frac{c^2}{t+c^2}\dmu(t)>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding the cubic and applying the arithmetic-geometric mean
+inequality to each of its two middle coefficients gives
+\[
+ (t+a^2)(t+b^2)(t+c^2)\geq(1+t)^3 .
+\]
+Thus $I\leq2$, with equality only for the sphere. For $m=\max(a,b,c)$
+the integrand is bounded above by
+$\min\{(1+t)^{-3/2},1/(t\sqrt{t+m^2})\}$ for $t>0$.
+The integral of this bound tends to zero as $m\to\infty$ by dominated
+convergence. On a sublevel $G\leq-\delta<0$
+we have $I\geq\delta/2$. Hence $m\leq M_0$ for some $M_0$, and
+$abc=1$ gives $a,b,c\geq M_0^{-2}$. Also $A/d^2\leq K<4$, so
+$d\geq\sqrt A/2$. The sublevel is closed in $U$ and contained in
+a compact subset of $U$. It is therefore compact.
+
+To see that such a sublevel is nonempty, start with any shape in $U$
+and send $(a,b,c)$ to $(ka,kb,k^{-2}c)$. Substitution of $k^2t$ in
+the integral gives
+\[
+ I_k=\frac1k\int_0^\infty
+ \frac{\dd t}{\sqrt{(t+a^2)(t+b^2)(t+k^{-6}c^2)}} .
+\]
+For $k\geq1$ this is at least $I/k$, whereas $K_k=K/k^2$.
+For sufficiently large $k$ take $\delta=-G(ka,kb)>0$ to obtain
+the required nonempty compact sublevel. At a stationary shape,
+differentiating at $k=1$ gives $0=-2K+2I-6J$, as claimed.
+\end{proof}
+
+It follows that $h=-G=2I-K>I$ at every critical point. For uniqueness
+and Hessian positivity it suffices to know $h>0$. In fact the one-sided
+bound $G_k\le K/k^2-2I/k$ for $k\geq1$, with equality at $1$,
+already implies $K\le I$ by taking right derivatives there.
+
+\section{Logarithmic concavity from duplication}\label{sec:dup}
+
+Introduce the coordinates
+\begin{equation}\label{eq:chart}
+ (u,v)=(\log s,\log p),\qquad H=\{(u,v):2u-v>\log 4\}.
+\end{equation}
+The ordered roots of $X^2-e^uX+e^v=0$ give a smooth inverse from the
+open half-plane $H$ to $U$.
+
+\begin{lemma}\label{lem:conc}
+The function $\log I$ is concave on $H$ in the coordinates \eqn{eq:chart}.
+
+\end{lemma}
+
+\begin{proof}
+For $x,y,z>0$ write
+\[
+ R(x,y,z)=\int_0^\infty\frac{\dd t}{\sqrt{(t+x)(t+y)(t+z)}},\qquad
+ L=\sqrt{xy}+\sqrt{yz}+\sqrt{zx}.
+\]
+Here $R=2R_F$ in Carlson's notation. The duplication formula
+\cite[\S19.26(iii)]{DLMF} is
+\begin{equation}\label{eq:dup}
+ R(x,y,z)=R\left(\frac{x+L}{4},\frac{y+L}{4},\frac{z+L}{4}\right).
+\end{equation}
+For a direct verification put $\alpha=\sqrt{t+x}$,
+$\beta=\sqrt{t+y}$ and $\gamma=\sqrt{t+z}$. The new integration variable
+\[
+ r=\tfrac14(t+\alpha\beta+\beta\gamma+\gamma\alpha-L)
+\]
+increases from zero to infinity. Indeed
+\[
+ r+\frac{x+L}{4}=\frac{(\alpha+\beta)(\alpha+\gamma)}4,\qquad
+ \frac{\mathrm dr}{\mathrm dt}
+ =\frac{(\alpha+\beta)(\beta+\gamma)(\gamma+\alpha)}{8\alpha\beta\gamma}.
+\]
+The other two factors follow by cycling the letters. Multiplication
+gives \eqn{eq:dup}.
+
+Start at $(x_0,y_0,z_0)=(a^2,b^2,c^2)$ and iterate the three arguments
+on the right of \eqn{eq:dup}. The largest difference contracts by $1/4$
+at each step. At every step the least and greatest arguments bracket
+$M=(2/I)^2$, since $R$ is decreasing in each argument and
+$R(t,t,t)=2/\sqrt t$. In particular $z_n\to M$.
+
+Products, positive powers and sums of positive log-convex functions
+are log convex. For sums, apply the geometric midpoint inequality to
+each summand and use Cauchy-Schwarz. Continuity then gives the full
+inequality by dyadic subdivision.
+
+In the coordinates \eqn{eq:chart}, tracking the first two entries
+separately would introduce a subtraction. Instead put
+$S_n=x_n+y_n$ and $P_n=x_ny_n$. The first step gives, with
+$T=(a+c)(b+c)=p+sc+c^2$,
+\begin{equation}\label{eq:first}
+ S_1=\frac{s^2+2sc}{4},\qquad P_1=\frac{s^2T}{16},\qquad z_1=\frac T4 .
+\end{equation}
+Indeed $4x_1=s(a+c)$ and $4y_1=s(b+c)$. From then on the update uses
+only positive operations,
+\begin{equation}\label{eq:rec}
+ \begin{split}
+ L_n&=\sqrt{P_n}+\sqrt{z_n\big(S_n+2\sqrt{P_n}\big)},\\
+ S_{n+1}&=(S_n+2L_n)/4,\qquad z_{n+1}=(z_n+L_n)/4,\\
+ P_{n+1}&=(P_n+S_nL_n+L_n^2)/16 .
+ \end{split}
+\end{equation}
+Since $s=e^u$, $p=e^v$ and $c=e^{-v}$, the three functions
+in \eqn{eq:first} are log convex. Formula \eqn{eq:rec} preserves this
+property. Passing to the positive limit of $z_n$ proves log convexity
+of $M$, and $\log I=\log 2-\frac12\log M$.
+\end{proof}
+
+\section{A strict comparison at fixed energy}\label{sec:levels}
+
+\begin{lemma}\label{lem:kin}
+For any constant $h>0$, $\log(K+h)$ has positive definite Hessian on $H$.
+\end{lemma}
+\begin{proof}
+Make the invertible affine change $(u,v)\mapsto(u,\ell)$ with
+$\ell=\log4+v-2u$, and write $q=e^\ell=4p/s^2\in(0,1)$. Then
+\[
+ \log K=-2u+\psi(\ell),\qquad
+ \psi(\ell)=\log\left(\frac A{1-e^\ell}+B\right).
+\]
+For a sum of positive terms the second derivative of its logarithm
+equals the weighted mean of the second logarithmic derivatives plus the
+weighted variance of the first logarithmic derivatives. The weights
+are the terms divided by their sum, as follows by differentiating twice.
+Thus $\psi''\geq(\KA/K)\,q/(1-q)^2>0$. For $B=0$ the same formula
+holds with equality by direct differentiation.
+
+Write $\rho=K/(K+h)$ and $w=(-2,\psi')^{\top}$. In $(u,\ell)$ the
+Hessian $W$ of $\log(K+h)$ satisfies
+\begin{equation}\label{eq:det}
+ W=\rho\bmat{0&0\\0&\psi''}+\rho(1-\rho)ww^{\top},\qquad
+ \det W=4\rho^2(1-\rho)\psi''>0 .
+\end{equation}
+Both summands are positive semidefinite, so $W$ is positive definite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix any critical point $x_*$ and freeze $h=-G(x_*)>0$ by
+Lemma~\ref{lem:exist}. In the half-plane define
+\[
+ F_h=\log(K+h)-\log(2I).
+\]
+Lemmas~\ref{lem:conc} and \ref{lem:kin} give $\Hess F_h\succ0$
+everywhere. At $x_*$ the two logarithms have equal arguments.
+The identity
+\begin{equation}\label{eq:contact}
+ G+h=2I\big(e^{F_h}-1\big)
+\end{equation}
+therefore gives $F_h(x_*)=0$ and $\nabla F_h(x_*)=0$.
+Along every nonconstant segment from $x_*$ the second derivative of
+$F_h$ is positive. Its value at the other end is strictly positive, so
+\eqn{eq:contact} gives $G(x)>G(x_*)$ for every other shape. Two distinct
+critical points would each have smaller energy than the other.
+Existence follows from Lemma~\ref{lem:exist}.
+
+At the contact point a second differentiation of \eqn{eq:contact}
+gives $\Hess G=2I\,\Hess F_h\succ0$. The gradient vanishes, so in the
+original axes the Hessian is obtained by congruence with the invertible
+coordinate derivative. This proves the stated positivity.
+\end{proof}
+
+\section{The parameter map}\label{sec:phi}
+
+For $x=a,b$ let
+\[
+ P_x=\frac1x\int_0^\infty
+ \left(\frac{x^2}{t+x^2}-\frac{c^2}{t+c^2}\right)\dmu(t).
+\]
+Since $\partial_x c=-c/x$, we have $\partial_x I=-P_x$ after volume
+reduction. The critical equations are precisely
+\begin{equation}\label{eq:phi}
+ \frac B{s^3}+\frac A{d^3}=P_b,\qquad
+ \frac B{s^3}-\frac A{d^3}=P_a .
+\end{equation}
+Let $\Phi(a,b)=\big(d^3(P_b-P_a)/2,s^3(P_b+P_a)/2\big)$ and
+$D=\Phi^{-1}((0,\infty)\times[0,\infty))$ in $U$.
+The first equation forces $c<b$, since the sign of $P_x$ is that of
+$x-c$. At $B=0$ the second forces $a<c$. The possibility $a=c$
+occurs, for example, at $(a,b,c)=(1/2,4,1/2)$. Here $P_a=0<P_b$.
+Both parameters remain positive for small perturbations of $a$ at fixed
+$b$, exhibiting $a<c<b$ and $c<a<b$ as well.
+
+\begin{corollary}\label{cor:jac}
+The map $\Phi\colon D\to(0,\infty)\times[0,\infty)$ is a homeomorphism.
+Throughout $D$, with parameters fixed at the corresponding values,
+\begin{equation}\label{eq:lower}
+ \det\Hess_{a,b}G>\frac{8AK}{p d^4},\qquad
+ -\det D\Phi>\frac{AKs^3}{p d}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The bijection follows from Theorem~\ref{th:main} and \eqn{eq:phi}.
+Let $N=K+h=2I$ at the point in question. In $(u,\ell)$ we have
+$\Hess F_h\succeq W\succ0$, hence $\det\Hess F_h\geq\det W$ by
+congruence with $W^{-1/2}$. The absolute Jacobian of the change
+$(a,b)\mapsto(u,\ell)$ is $d/(sp)$. From \eqn{eq:det},
+$q/(1-q)^2=4ps^2/d^4$ and $\KA=A/d^2$, we obtain
+\[
+ \begin{aligned}
+ \det\Hess_{a,b} G
+ &=N^2\frac{d^2}{s^2p^2}\det\Hess_{u,\ell} F_h
+ \ \geq\ N^2\frac{d^2}{s^2p^2}\det W\\
+ &\geq\frac{16AKh}{N p d^4}
+ \ >\ \frac{8AK}{p d^4}.
+ \end{aligned}
+\]
+The last inequality uses $h>I=N/2$. The derivative of $\nabla_{a,b}G$
+with respect to $(A,B)$ is
+\[
+ C=\bmat{2/d^3&-2/s^3\\-2/d^3&-2/s^3}.
+\]
+Differentiating the identity $\nabla_{a,b}G(a,b;\Phi(a,b))=0$ gives
+$\Hess_{a,b}G=-C D\Phi$. Now $\det C=-8/(d^3s^3)$ gives the other
+bound. This identity holds on the ambient open chamber, including at
+shapes with $B=0$. The inverse function theorem in that chamber
+supplies a continuous local inverse at every target. Its restriction
+to the parameter region agrees with the global inverse by bijectivity.
+In particular $D$ is path connected, and compact parameter sets have
+compact preimages.
+\end{proof}
+
+\section{Counting real shapes by analytic continuation}\label{sec:complex}
+
+Riemann gives no details of his calculation. Here is a modern
+argument using the virial identity and Lemma~\ref{lem:kin}.
+A modulus inequality for complex axes supplies the remaining local
+curvature estimate, and a complex chart resolves the multiple inverse
+at the sphere. We then continue local inverses along a real parameter
+ray. This count uses neither minimization nor the global comparison
+along segments.
+
+\subsection*{Curvature from imaginary displacements}
+There is also a complex proof of the concavity used for local
+nondegeneracy. Fix $w\in H$. For small real $\theta\in\R^2$ one has
+\begin{equation}\label{eq:imag}
+ |I(w+i\theta)|\geq I(w).
+\end{equation}
+Use the local analytic branches of the two distinct roots in
+\eqn{eq:chart}. Shrink the neighborhood so that $a,b,c$ have positive
+real parts and the real parts of their squares exceed some
+$\delta>0$. Thus the principal square roots of those squares are
+$a,b,c$ themselves.
+
+Continue $R$ using the product of the three principal square roots in
+the denominator. This is holomorphic by local uniform domination.
+In \eqn{eq:dup} use $\sqrt{x}\sqrt y$ and its cyclic partners.
+For $x,y$ in the right half-plane,
+\[
+  \operatorname{Re}(\sqrt x\sqrt y)\ \geq\ \sqrt{\operatorname{Re} x\,\operatorname{Re} y}.
+\]
+Indeed, square the two nonnegative sides and use
+$|x||y|\geq\operatorname{Re} x\operatorname{Re} y+\operatorname{Im} x\operatorname{Im} y$. Thus all iterates stay in
+$\operatorname{Re} z\geq\delta$ and their moduli are bounded by the largest initial
+modulus. Both sides of \eqn{eq:dup} are holomorphic on this product
+of half-planes. Starting with positive real arguments, apply the
+one-variable identity theorem first in $x$, next in $y$ and finally
+in $z$. The diagonal formula extends in the same way. Every accumulation
+point is diagonal by contraction of differences. At any such limit
+$(Z,Z,Z)$, continuity gives $I=2/\sqrt Z$. The bounded sequence thus
+has just one accumulation point, and $z_n\to4/I^2$.
+
+The triangle inequality applied to \eqn{eq:first} bounds the moduli of
+$S_1,P_1,z_1$ at $w+i\theta$ by their values at $w$. They persist
+at every step. Indeed,
+$|\sqrt{x_n}+\sqrt{y_n}|^2\leq |S_n|+2\sqrt{|P_n|}$ bounds the
+modulus of the complex shift by the real shift. Each real update
+in \eqn{eq:rec} is nondecreasing in all its arguments, so the
+triangle inequality gives the induction step.
+Passing to the limit proves \eqn{eq:imag}. For a real direction $e$,
+$\log|I(w+\zeta e)|$ is harmonic near $\zeta=0$ and has a minimum
+along the imaginary axis there. The second derivative along the real
+axis is consequently nonpositive. Applying this in every direction
+gives $\Hess\log I\preceq0$. In particular, at any stationary shape,
+$h=2I-K>0$ by \eqn{eq:virial}, so \eqn{eq:contact} and
+Lemma~\ref{lem:kin} give $\Hess G\succ0$ locally at that shape.
+
+\subsection*{The sphere and the four germs}
+Near every positive real triple the integrals defining $P_a,P_b$ are
+holomorphic in the two complex axes, with $c=1/(ab)$. Choose a small
+neighborhood in which the three squared axes have real parts bounded
+below by a positive constant. Take the separate square roots with positive
+real part. Uniform bounds by multiples of $(1+t)^{-3/2}$ justify the
+continuation on this neighborhood.
+
+Write $m=(a+b)/2$ and keep $d=b-a$. The formulas for $\Phi$ extend
+across $d=0$ in the form
+\[
+ \Phi_1=d^4 Q(m,d),\qquad Q(m,d)=\frac{P_b-P_a}{2d},\qquad
+ \Phi_2=(2m)^3(P_b+P_a)/2.
+\]
+Indeed the quotient extends holomorphically by subtraction inside the integral,
+\[
+ Q=\frac12\int_0^\infty
+ \left(\frac{t-p}{(t+a^2)(t+b^2)}+\frac{c^2}{p(t+c^2)}\right)\dmu(t).
+\]
+At the sphere $(m,d)=(1,0)$
+the integrands for $P_x$ vanish. Their first variations are
+\[
+ \delta P_x=2(\delta x-\delta c)
+   \int_0^\infty \frac{t\dd t}{(1+t)^{7/2}}
+   =\frac8{15}(\delta x-\delta c).
+\]
+Since $\delta c=-2\delta m$, this gives $Q(1,0)=4/15$ and
+$\partial_m\Phi_2(1,0)=64/5$. Choose the fourth root of $Q$ that is
+positive at the sphere. Since $\partial_m(dQ^{1/4})=0$ there
+and $\partial_d(dQ^{1/4})=(4/15)^{1/4}\ne0$, the complex inverse
+function theorem gives local biholomorphic coordinates
+\[
+  (\xi,\eta)=\big(d\,Q^{1/4},\Phi_2\big)
+  \quad\text{in which}\quad
+  \Phi=(\xi^4,\eta).
+\]
+Fix the target $(A,B)$ with $A>0$, $B\geq0$. On the complex parameter
+line $(\lambda A,\lambda B)$ the local inverse branches satisfy
+$\xi^4=\lambda A$, $\eta=\lambda B$. A circuit around zero multiplies
+$\xi$ by $i$, cycling through all four branches. Explicitly, over
+$\lambda=r^4 e^{2\pi i t}$ the lift starting at the positive root has
+$\xi=r A^{1/4}e^{\pi i t/2}$ for $r>0$ small. The successive values
+at integer $t$ are distinct until the fourth turn.
+To select the ordered real
+branch we only need the normal form. Restrict the chart to
+a conjugation-invariant neighborhood of the sphere. The integrals and
+the chosen root commute with conjugation, so injectivity makes the
+inverse real on real chart values. For small $\lambda>0$ the only real
+roots are $\pm(\lambda A)^{1/4}$. Since $Q^{1/4}>0$ on real axes here,
+exactly one branch has $d>0$, also when $B=0$.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.94\linewidth]{branches.pdf}
+ \caption{A circuit in the $\lambda$-plane and its lift
+ in the coordinate $\xi/A^{1/4}$. The dots show the four preimages of
+ a positive parameter.}
+ \label{fig:branches}
+\end{figure}
+
+\subsection*{All real preimages stay bounded}
+For any real solution over $(A',B')=(\lambda A,\lambda B)$,
+$\lambda>0$, put $r=a/b$, $w=c/b$. We have $0<r,w<1$,
+$rw=b^{-3}$ and $b>1$. We claim
+\begin{equation}\label{eq:bound}
+ b(1-b^{-3})^4\leq\max\{60A',15B'/2\}.
+\end{equation}
+Indeed, $b$ is the largest axis. Factoring the constant sign out of
+$P_x$ and bounding every axis in the denominator by $b$ gives
+\[
+ |P_x|\geq \frac{|x^2-c^2|}{x}
+ \int_0^\infty\frac{t\dd t}{(t+b^2)^{7/2}}
+ =\frac{4|x^2-c^2|}{15xb^3}.
+\]
+If $r\leq w$, then $P_a\leq0$, and \eqn{eq:phi} gives
+\[
+ \frac{2A'}{b(1-r)^3}=b^2(P_b-P_a)
+ \geq\frac4{15}\left(1-w^2+\frac{w^2-r^2}{r}\right)
+ \geq\frac4{15}(1-r^2).
+\]
+Thus $b(1-rw)^4\leq b(1-r^2)^4\leq(15/2)(1+r)^3 A'$.
+If $r\geq w$, then $P_a\geq0$ and
+\[
+ \frac{2B'}{b(1+r)^3}=b^2(P_b+P_a)\geq\frac4{15}(1-w^2)
+ \geq\frac4{15}(1-rw).
+\]
+This proves \eqn{eq:bound} in both cases.
+
+The left side increases from zero to infinity for $b\geq1$.
+On any bounded $\lambda$-interval, $b$ is bounded and
+$b^{-2}\leq a,c\leq b$. As $\lambda\downarrow0$
+all three axes tend uniformly to $1$, so the local count includes all
+ordered real preimages for small $\lambda>0$. On $[\lambda_0,\lambda_1]$
+with $0<\lambda_0<\lambda_1<\infty$, \eqn{eq:virial} gives
+$\lambda_0 A/d^2\leq K<I\leq2$. The preimages there stay in a compact
+subset of $U$.
+
+\subsection*{Continuation to the target}
+At a real solution the complex Jacobian restricts on real vectors
+to $D\Phi$. The identity $\Hess G=-C D\Phi$ and local Hessian
+positivity therefore make the complex Jacobian nonsingular. Every real fibre for $\lambda>0$ is compact
+and discrete, hence finite. Choose disjoint inverse neighborhoods
+about its points. The holomorphic inverse germs are real on the real
+line by conjugation. No additional real solutions can occur outside
+these neighborhoods at nearby parameters, since a subsequence would
+converge to an omitted point of the original fibre. This argument also
+applies to an empty fibre.
+
+The real count is locally constant on $(0,\infty)$ and the germs
+continue uniquely along this interval. The count is therefore one at
+$\lambda=1$. By the existence part of Lemma~\ref{lem:exist}, the sole
+critical point must also be the global minimum.
+
+\newpage
+\subsection*{A single holomorphic lift}
+To describe the continuation at zero and at regular points in one
+variable, put $\lambda=z^4$. On axes near the positive real locus
+take the same principal square roots as above. For instance, we can
+work on the open set where $a,b,c$ and their squares all have positive
+real parts. The integrals give a single holomorphic $\Phi$ there.
+
+\begin{proposition}\label{prop:lift}
+There is a connected open neighborhood $V$ of $[0,\infty)$ in
+$\mathbb C$ and a holomorphic map $L\colon V\to\mathbb C^2$ with
+\[
+ L(0)=(1,1),\qquad
+ \Phi(L(z))=(z^4 A,z^4 B)\quad(z\in V).
+\]
+For real $z>0$ the value $L(z)$ is the unique ordered real solution.
+Near zero its chart coordinates are $(z A^{1/4},z^4 B)$.
+\end{proposition}
+\begin{proof}
+At zero use the inverse of the chart at the displayed coordinate
+values. Around each positive real $z$ use the local holomorphic
+inverse at the ordered shape, composed with $z\mapsto(z^4 A,z^4 B)$.
+Shrink the discs centered on $[0,\infty)$ so that the lifted axes
+remain in the indicated open set. At a positive center we can also
+ensure $d>0$ on the real diameter by continuity. For the disc about
+zero the chart gives this sign on its positive real radius.
+
+Two intersecting discs of this family have a connected overlap
+containing a positive real interval. Indeed, the distance between
+their centers is less than the sum of their radii. The real diameters
+thus overlap, and neither right endpoint can be nonpositive.
+On the resulting positive interval the two maps agree by uniqueness,
+hence on the overlap by the identity theorem. The discs therefore
+carry a single holomorphic lift. Their union is connected because
+every disc meets the ray and they cover it.
+\end{proof}
+
+The argument counts only ordered real solutions. It gives no count
+of distant nonreal preimages.
+
+
+\section*{Acknowledgements and Use of Automated Tools}
+I used language models and automated tools to assist with proof search,
+drafting, review and formalization. The stock Lean 4.33.1 kernel checked
+the main theorem, the determinant bounds and the continuation count.
+I take responsibility for the mathematical content.
+
+\begin{thebibliography}{9}
+\bibitem{Questions}
+F.~Alderliefste (coord.),
+\emph{Forgotten open questions II}, Question~10, pp.~21--22, 2026.
+\href{https://github.com/KokunoYumeto/forgotten-open-questions/tree/main/volume2}{Volume II, source collection}.
+
+\bibitem{DLMF}
+B.~C.~Carlson,
+\emph{Elliptic integrals}, Chapter~19 of the NIST Digital Library of
+Mathematical Functions,
+\href{https://dlmf.nist.gov/19.26.iii}{\S19.26(iii)}, equations (19.26.18) and (19.26.19).
+
+\bibitem{FL}
+F.~Fass\`o and D.~Lewis,
+\emph{Stability properties of the Riemann ellipsoids},
+Arch. Ration. Mech. Anal. \textbf{158} (2001), 259--292.
+\href{https://arxiv.org/pdf/math/0002011\#page=18}{Preprint, \S4.C, p.~18}.
+
+\bibitem{Riemann}
+B.~Riemann,
+\emph{Ein Beitrag zu den Untersuchungen \"uber die Bewegung eines
+fl\"ussigen gleichartigen Ellipsoides},
+Abh. K\"onigl. Ges. Wiss. G\"ottingen \textbf{9} (1861), Arts.~7 and 9.
+\href{https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Ellipsd/Ellipsd.pdf}{Transcription by D.~R.~Wilkins}.
+\end{thebibliography}
+\end{document}
