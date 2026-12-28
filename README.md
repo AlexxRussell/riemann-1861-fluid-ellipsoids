@@ -1,29 +1,37 @@
-# Global Uniqueness of Riemann's S-Type Fluid Ellipsoids
+# Global uniqueness of Riemann's S-type fluid ellipsoids
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25677859](https://doi.org/10.5281/zenodo.25677859)
+Alexander J. D. Russell · [ORCID](https://orcid.org/0009-0005-1759-4460) · [Paper and archive](https://doi.org/10.5281/zenodo.25677859)
 
-[Read the paper (PDF)](paper/riemann.pdf) · [LaTeX source](paper/riemann.tex) · [Lean 4.33.1 formalization](lean/) · [Citation metadata](ZENODO_METADATA.json)
+For each pair of squared invariants $A>0$ and $B\geq 0$, the aligned ellipsoid has exactly one stationary shape in each ordering of its equatorial axes. The stationary point has negative energy, minimizes the energy strictly throughout its chamber, and has a positive definite two-variable shape Hessian.
 
-## Main Theorem
+This is the Lean 4.37.1 development for [Question 10 of *Forgotten open questions II*](https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/forgotten_open_questions_II.pdf). It concerns the shape variables of the aligned problem with fixed volume. The polar axis may pass through equality with an equatorial axis. The case $A=0$, the equatorial diagonal, general nonaligned motion and dynamical stability are outside the claim.
 
-In Art. 9 of his 1861 memoir on the motion of a homogeneous self-gravitating fluid ellipsoid, Bernhard Riemann stated that prescribed invariants $\tau^2 > 0$ and $(\tau')^2 \ge 0$ determine a unique stationary shape in each ordered chamber of the aligned (S-type) ellipsoid problem, while omitting his complex-analytic uniqueness proof. Answering Question 10 of *Forgotten Open Questions II*, we prove:
+## Three statements
 
-1. **Global uniqueness and strict minimum:** For every $\tau^2 > 0$ and $(\tau')^2 \ge 0$, Riemann's reduced energy has a unique critical point in the ordered chamber $0 < a < b$ (with $c = (ab)^-1$), which is a strict global minimum of negative energy.
-2. **Strict Hessian positivity:** The two-variable shape Hessian is strictly positive definite at every critical point across all axis orderings (including $c = a$).
-3. **Analytic continuation proof:** A fourth-root reparametrization of the ray parameter lifts the critical branch holomorphically through the sphere and along the entire positive ray, yielding an independent modern continuation proof of the count.
+[Challenge.lean](Challenge.lean) spells out the integrals and domains using only Mathlib. [Solution.lean](Solution.lean) proves the same statements by importing the [proof library](Ellipsoids.lean).
 
-## Proof Idea
+* **`fluid_ellipsoids_question_10`** works with $0<a<b$, $c=1/(ab)$ and $\varepsilon\pi=1$. The energy is
+  $$G=\frac{A}{(b-a)^2}+\frac{B}{(b+a)^2}-2\int_0^\infty\frac{dt}{\sqrt{(t+a^2)(t+b^2)(t+c^2)}}.$$
+  It is twice continuously differentiable on this chamber. There is a unique point where its Fréchet derivative vanishes. There the energy is negative, every nonzero second variation is positive, and all other points have higher energy.
+* **`riemann_article_7_equations`** gives existence and uniqueness in the same chamber for the pair of integral equations in [Riemann's memoir](https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Ellipsd/Ellipsd.pdf). With the common radical, the sum of the two inverse-cube terms equals the force integral at $b$ and their difference equals the force integral at $a$. [LiteralEquations](Ellipsoids/LiteralEquations.lean) identifies this system with stationarity.
+* **`article9_both_chambers`** restores $abc=\rho^3$ and arbitrary $\rho,\varepsilon>0$. The gravitational term is $-2\varepsilon\pi$ times the integral with factors $1+t/a^2$, $1+t/b^2$, $1+t/c^2$ under the square root. The full critical-point, differentiability, minimum and Hessian conclusions hold separately on $0<a<b$ and $0<b<a$. This is [`Ellipsoid.article9_both`](Ellipsoids/Dimensional.lean) with its definitions expanded.
 
-Tracking the sum and product of two arguments through Carlson's duplication identity proves logarithmic concavity of the gravitational integral in coordinates adapted to the kinetic energy. Comparing energies on fixed negative level sets makes every critical point a strict global minimum with strictly positive-definite two-variable Hessian.
+## Proof
 
-## Formal Verification (Stock Lean 4.33.1)
+[Scaling and compactness](Ellipsoids/Minimum.lean) give a negative minimum. In coordinates $\log(a+b),\log(ab)$, [Carlson duplication](Ellipsoids/Duplication.lean) and the [iteration inequalities](Ellipsoids/Geometric.lean) give logarithmic concavity of the gravitational integral. On a negative stationary energy level $-h$, compare the logarithm of the kinetic term plus $h$ with the logarithm of twice the gravitational integral. The [strict comparison](Ellipsoids/LevelComparison.lean) yields the Hessian sign and the strict global minimum at every stationary point, so there cannot be two. [Theorem](Ellipsoids/Theorem.lean) assembles the normalized result. Scaling and swapping the axes give the physical result.
 
-The main uniqueness, duplication, smoothness, curvature, and global-minimum theorems are formally verified in unmodified stock Lean `4.33.1` across the modules in `lean/` (using only `propext`, `Classical.choice`, and `Quot.sound`).
+The library also contains the [holomorphic continuation argument](Ellipsoids/GlobalRay.lean). The three declarations selected here concern real shapes. No priority claim is made.
 
-## Acknowledgements and Use of Automated Tools
+## Verification
 
-The author directed the investigation, formalization, and verification and takes full responsibility for the mathematical content. Large language models and automated reasoning tools were used to assist with proof search, literature checks, drafting, and Lean 4 formalization. The unmodified Lean 4.33.1 kernel independently checked the formal proofs in `lean/`.
+Use the pinned toolchain and committed Lake manifest. From a fresh checkout with Elan, Git and Linux bubblewrap available, run
 
-## License
+```sh
+lake exe cache get
+lake build
+lake comparator --config comparator.json
+```
 
-Dual license: CC-BY-4.0 for the manuscript and explanatory prose; MIT (see [LICENSE-CODE.txt](LICENSE-CODE.txt)) for the Lean formalization and scripts.
+The three deliberate placeholders in the isolated Challenge are the questions for Comparator. No proof module imports that file. The Solution prints its axiom dependencies. The allowlist in [comparator.json](comparator.json) is `propext`, `Classical.choice` and `Quot.sound`. The [preflight](.github/workflows/palomar.yml) runs Palomar's full reusable verification on pushes to this branch.
+
+The [Lean 4.33.1 release](https://github.com/AlexxRussell/riemann-1861-fluid-ellipsoids/tree/v1.0.0) preserves the paper and original checks. This branch contains the 53 source modules in module mode and the separate statement and proof entry points. [formalization.yaml](formalization.yaml) records the mathematical sources, automated assistance, review and scope. This checkout is licensed under [MIT](LICENSE). The archived paper retains its original licence.

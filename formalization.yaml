@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Global uniqueness of Riemann's S-type fluid ellipsoids"
+  description: >-
+    In the aligned fluid ellipsoid problem let A > 0 and B ≥ 0 be the squared
+    invariants. After eliminating the polar axis by the fixed-volume constraint,
+    the two-variable energy has a unique critical point in each ordered
+    equatorial chamber. It is a negative strict global minimum, with positive
+    definite shape Hessian. The formalization treats the normalized energy,
+    the pair of integral equilibrium equations in Article 7 and the physical
+    energy in Article 9 for arbitrary positive volume parameter and gravitational
+    strength. The polar axis is free to pass through equality with an equatorial axis.
+  authors: ["Alexander J. D. Russell"]
+  responsible_maintainers: ["Alexander J. D. Russell"]
+  license: MIT
+
+classification:
+  arxiv: [math.MP, math.CA]
+  msc2020: [76U05, 33E05, 26B25]
+
+sources:
+  - title: "Global uniqueness of Riemann's S-type fluid ellipsoids"
+    authors: ["Alexander J. D. Russell"]
+    id: "https://doi.org/10.5281/zenodo.25677859"
+    location: "Version 1.0.0, main theorem in Section 1 and the energy comparison proof"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The first theorem gives the normalized statement. The third restores the units described in Section 1 and treats the two chambers separately."
+  - title: "Ein Beitrag zu den Untersuchungen über die Bewegung eines flüssigen gleichartigen Ellipsoides"
+    authors: ["Bernhard Riemann"]
+    id: "https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Ellipsd/Ellipsd.pdf"
+    location: "Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen 9 (1861), Articles 7 and 9"
+    contributors:
+      - name: "David R. Wilkins"
+        role: "transcriber"
+    type: paper
+    relationship: background
+    note: "Source of the equilibrium equations, physical energy and stated uniqueness of the ordered shape."
+  - title: "Forgotten open questions II"
+    id: "https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/forgotten_open_questions_II.pdf"
+    contributors:
+      - name: "Floris Alderliefste"
+        role: "coordinator"
+    location: "Question 10, pages 21 to 22"
+    type: other
+    relationship: background
+    note: "Modern formulation of the count and the shape Hessian question."
+  - title: "Elliptic Integrals"
+    authors: ["B. C. Carlson"]
+    id: "https://dlmf.nist.gov/19.26.iii"
+    location: "NIST Digital Library of Mathematical Functions, Chapter 19, Section 19.26(iii)"
+    type: other
+    relationship: background
+    note: "The symmetric integral duplication identity used for logarithmic concavity is proved in the library."
+  - title: "Stability properties of the Riemann ellipsoids"
+    authors: ["Francesco Fassò", "Debra Lewis"]
+    id: "https://arxiv.org/abs/math/0002011"
+    location: "Section 4.C"
+    type: paper
+    relationship: background
+    note: "Context for the shape block and the range of axis orderings."
+
+related_formalizations:
+  - id: "https://github.com/AlexxRussell/riemann-1861-fluid-ellipsoids/tree/c2d2b8017403fba27d02963342c785b59f13dc5f/lean/src"
+    relationship: builds-on
+    note: "Port of all 53 Lean 4.33.1 source modules to 4.37.1. The physical statement expands Ellipsoid.article9_both directly."
+
+status:
+  scope: >-
+    All three real statements are proved, including the B = 0 endpoint. The
+    solution library also develops complex continuation, which is outside
+    this Comparator selection. No general claim about dynamical stability,
+    nonaligned motion or all complex solutions is intended.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: fluid_ellipsoids_question_10
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: riemann_article_7_equations
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: article9_both_chambers
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3-Astra"]
+      tool_setup: "Proof search, alternative arguments and checks of mathematical assumptions in the original development."
+    - method: agent
+      models: ["Anthropic Fable"]
+      tool_setup: "Separate automated review of arguments in the original development."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      tool_setup: "Module migration, adaptation to Mathlib, statement alignment and build checks for the 4.37.1 port."
+  notes: >-
+    Alexander J. D. Russell directed the project and takes responsibility for
+    the statements and proofs. Language models assisted with proof search,
+    drafting, review and Lean formalization. The 4.37.1 build checks the
+    solution independently of the placeholders in the Challenge.
+
+fidelity:
+  divergences: >-
+    The ordered chambers exclude equal equatorial axes and A = 0. The
+    Hessian is that of the reduced two-coordinate energy, with the polar
+    axis eliminated by the volume constraint. The normalized energy is
+    treated on a < b. The dimensional result covers both orders separately.
+    The complex continuation material in the library is outside the three
+    selected declarations.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Automated reviews of the original mathematical arguments and a separate
+    comparison of the port with the earlier Lean sources. Kernel checking
+    concerns the formal declarations. No independent human peer review of
+    this port or priority determination is claimed.
+
+alignment:
+  statements:
+    - source: "Main theorem of Section 1, Question 10"
+      lean: fluid_ellipsoids_question_10
+      module: Solution
+      status: proved
+      note: "Normalized critical point, strict minimum, negative energy and positive shape Hessian for A > 0 and B ≥ 0."
+    - source: "Riemann, Article 7, normalized equations"
+      lean: riemann_article_7_equations
+      module: Solution
+      status: proved
+      note: "The two literal integral equations have a unique positive solution with a < b and c = 1/(ab)."
+    - source: "Riemann, Article 9, physical scaling in Section 1"
+      lean: article9_both_chambers
+      module: Solution
+      status: proved
+      note: "For ρ > 0 and ε > 0, the energy with c = ρ³/(ab) has the complete minimum and Hessian properties in each chamber."
